@@ -1,0 +1,38 @@
+name: Unzip Calisthenics App
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip application package
+        run: |
+          ZIP_FILE=$(ls *.zip 2>/dev/null | head -n 1 || true)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "لا يوجد ملف مضغوط لفك ضغطه."
+            exit 0
+          fi
+          echo "Extracting $ZIP_FILE ..."
+          unzip -o "$ZIP_FILE" -d .
+          rm -f "$ZIP_FILE"
+
+      - name: Commit and push extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "لا توجد تغييرات جديدة للحفظ."
+          else
+            git commit -m "Extract Calisthenics Research App files"
+            git push
+          fi
