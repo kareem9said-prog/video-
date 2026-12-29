@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دراسة برمجة تدريب محترفي Calisthenics (فرنسا وإسبانيا) — مرجع تحليلي تفاعلي</title>
+  <meta name="description" content="تطبيق بحثي تفاعلي شامل لتحليل أساليب وطرق برمجة تدريب 17 محترفاً من نخبة Calisthenics في فرنسا وإسبانيا استناداً حصرياً إلى محتوى YouTube.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="readingProgress"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="القائمة">☰</button>
+      <div class="brand-logo">SW</div>
+      <div class="brand-text">
+        <strong>مرجع برمجة النخبة — Calisthenics</strong>
+        <span>فرنسا (10) × إسبانيا (7) • YouTube Research</span>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="globalSearchInput" placeholder="ابحث عن لاعب، مهارة، مصطلح (Planche, GTG, 70%)...">
+      <div id="globalSearchResults" class="search-results"></div>
+    </div>
+
+    <div class="top-actions">
+      <button id="fontDecBtn" class="btn-tool hide-sm" title="تصغير الخط">أ-</button>
+      <button id="fontIncBtn" class="btn-tool hide-sm" title="تكبير الخط">أ+</button>
+      <button id="themeToggleBtn" class="btn-tool">☀️ نهاري</button>
+      <button onclick="window.print()" class="btn-tool hide-sm" title="طباعة أو حفظ PDF">🖨️ طباعة</button>
+      <button id="openAiBtn" class="btn-ai">✨ الشارح الذكي AI</button>
+    </div>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout">
+    <!-- Sidebar Table of Contents -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-group-title">أقسام الدراسة</div>
+      <a class="nav-link" href="#sec-overview" onclick="event.preventDefault();window.scrollToSection('sec-overview')">1. النظرة العامة والمنهجية</a>
+      <a class="nav-link" href="#sec-france" onclick="event.preventDefault();window.scrollToSection('sec-france')">2. نخبة فرنسا (10 لاعبين)</a>
+      <div id="navFrenchAthletes" class="nav-sublist"></div>
+
+      <a class="nav-link" href="#sec-spain" onclick="event.preventDefault();window.scrollToSection('sec-spain')">3. نخبة إسبانيا (7 لاعبين)</a>
+      <div id="navSpanishAthletes" class="nav-sublist"></div>
+
+      <div class="sidebar-group-title">التحليل والمقارنة</div>
+      <a class="nav-link" href="#sec-disciplines" onclick="event.preventDefault();window.scrollToSection('sec-disciplines')">4. التحليل التخصصي للمهارات</a>
+      <a class="nav-link" href="#sec-fatigue" onclick="event.preventDefault();window.scrollToSection('sec-fatigue')">5. التعب والتعافي والبطولات</a>
+      <a class="nav-link" href="#sec-comparison" onclick="event.preventDefault();window.scrollToSection('sec-comparison')">6. مقارنة فرنسا × إسبانيا</a>
+      <a class="nav-link" href="#sec-podcasts" onclick="event.preventDefault();window.scrollToSection('sec-podcasts')">7. منظومة البودكاستات</a>
+      <a class="nav-link" href="#sec-conclusions" onclick="event.preventDefault();window.scrollToSection('sec-conclusions')">8. الخلاصة وفجوات البحث</a>
+      <a class="nav-link" href="#sec-sources" onclick="event.preventDefault();window.scrollToSection('sec-sources')">9. مكتبة المصادر (213 رابط)</a>
+    </aside>
+
+    <!-- Main Report Container -->
+    <main class="main-content">
+      <!-- Hero -->
+      <section class="hero-banner">
+        <span class="hero-badge">تقرير بحثي تفاعلي كامل • بدون أي اختصار • YouTube Only</span>
+        <h1>دراسة تحليلية شاملة لأساليب وطرق برمجة تدريب محترفي Calisthenics في فرنسا وإسبانيا استناداً إلى محتوى YouTube</h1>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>17</strong> رياضياً نخبوياً</div>
+          <div class="hero-stat"><strong>213</strong> مصدراً موثقاً على YouTube</div>
+          <div class="hero-stat"><strong>3</strong> رسوم بيانية تفاعلية</div>
+          <div class="hero-stat"><strong>AI</strong> أداة شرح فورية مدمجة + Gemini API</div>
+        </div>
+        <div class="highlight-tip">
+          💡 <strong>ميزة الشرح الفوري:</strong> قم بتحديد (تظليل) أي جملة أو مصطلح غير مفهوم داخل التقرير، وسيظهر لك زر <strong>«✨ اشرح النص المحدد»</strong> فوراً!
+        </div>
+      </section>
+
+      <!-- 1. Overview & Methodology -->
+      <section id="sec-overview" class="report-section">
+        <div class="section-header">
+          <h2>1. النظرة العامة والقيود المنهجية</h2>
+          <span class="sec-pill green">منهجية التوثيق الرباعية</span>
+        </div>
+        <div id="overviewIntro" class="prose-card"></div>
+        <div id="visual0Container" class="visual-slot"></div>
+        <div id="overviewPostVisual" class="prose-card"></div>
+      </section>
+
+      <!-- Interactive Filter Bar for Athletes -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <strong style="font-size:13px;">تصفية ملفات اللاعبين:</strong>
+          <button class="filter-btn active" data-filter-country="all">الكل (17)</button>
+          <button class="filter-btn" data-filter-country="france">🇫🇷 فرنسا (10)</button>
+          <button class="filter-btn" data-filter-country="spain">🇪🇸 إسبانيا (7)</button>
+          <select id="specFilterSelect" class="filter-select" aria-label="تصفية حسب التخصص">
+            <option value="all">جميع التخصصات</option>
+            <option value="OnlyStatic">OnlyStatic (فرنسا)</option>
+            <option value="Tensión / Statics">Tensión / Statics (إسبانيا)</option>
+            <option value="Freestyle">Freestyle</option>
+            <option value="Strength Endurance">Strength Endurance</option>
+          </select>
+        </div>
+        <span id="filterResultCount" class="filter-count">المعروض حالياً: 17 لاعباً (10 فرنسا، 7 إسبانيا)</span>
+      </div>
+
+      <!-- 2. French Elite Athletes -->
+      <section id="sec-france" class="report-section">
+        <div class="section-header">
+          <h2>2. الملفات التحليلية المستقلة لنخبة المحترفين الفرنسيين</h2>
+          <span class="sec-pill fr">🇫🇷 10 لاعبين • OTZ ← Neo Strength</span>
+        </div>
+        <div id="frenchIntro" class="prose-card"></div>
+        <div id="frenchAthletesList"></div>
+        <div id="visual1Container" class="visual-slot"></div>
+        <div id="frenchPostVisual" class="prose-card"></div>
+      </section>
+
+      <!-- 3. Spanish Elite Athletes -->
+      <section id="sec-spain" class="report-section">
+        <div class="section-header">
+          <h2>3. الملفات التحليلية المستقلة لنخبة المحترفين الإسبان</h2>
+          <span class="sec-pill es">🇪🇸 7 لاعبين • SWUB / Barmania / TEI CUP</span>
+        </div>
+        <div id="spanishIntro" class="prose-card"></div>
+        <div id="spanishAthletesList"></div>
+      </section>
+
+      <!-- 4. Specialized Disciplines Analysis -->
+      <section id="sec-disciplines" class="report-section">
+        <div class="section-header">
+          <h2>4. التحليل التخصصي العميق حسب المهارات والأنماط التنافسية</h2>
+          <span class="sec-pill green">Planche • Front Lever • Combos • Endurance</span>
+        </div>
+        <div id="disciplinesIntro" class="prose-card"></div>
+        <div id="disciplinesGrid"></div>
+      </section>
+
+      <!-- 5. Fatigue, Recovery & Competition Prep -->
+      <section id="sec-fatigue" class="report-section">
+        <div class="section-header">
+          <h2>5. أنظمة إدارة التعب والتعافي والإصابات والتحضير للبطولات</h2>
+          <button class="explain-mini-btn" onclick="window.askAIExplainer('اشرح لي الفرق بين قطبي إدارة التعب والتحضير للبطولات في التقرير')">✨ شرح بالذكاء الاصطناعي</button>
+        </div>
+        <div id="fatigueContent" class="prose-card"></div>
+      </section>
+
+      <!-- 6. Comparison Table -->
+      <section id="sec-comparison" class="report-section">
+        <div class="section-header">
+          <h2>6. المقارنة التحليلية الشاملة بين المدرسة الفرنسية والمدرسة الإسبانية</h2>
+          <span class="sec-pill green">🇫🇷 فرنسا × 🇪🇸 إسبانيا</span>
+        </div>
+        <div id="comparisonIntro" class="prose-card"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>محور المقارنة</th>
+                <th>المدرسة الفرنسية (10 لاعبين)</th>
+                <th>المدرسة الإسبانية (7 لاعبين)</th>
+                <th>الدلالة التحليلية (الاستنتاج المفسر)</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Podcasts Ecosystem -->
+      <section id="sec-podcasts" class="report-section">
+        <div class="section-header">
+          <h2>7. تحليل البودكاستات الجماعية ومنظومة تبادل المعرفة على YouTube</h2>
+          <span class="sec-pill fr">SWA • Calivolution • Podcastenia • Mauro Alex</span>
+        </div>
+        <div id="podcastsContent" class="prose-card"></div>
+      </section>
+
+      <!-- 8. Practical Conclusions & Research Gaps -->
+      <section id="sec-conclusions" class="report-section">
+        <div class="section-header">
+          <h2>8. الخلاصة التطبيقية وفجوات البحث الموثقة على YouTube</h2>
+          <span class="sec-pill green">5 مبادئ عملية + 3 فجوات بحثية</span>
+        </div>
+        <div id="conclusionsContent" class="prose-card"></div>
+      </section>
+
+      <!-- 9. Complete Sources Library (213 Links) -->
+      <section id="sec-sources" class="report-section">
+        <div class="section-header">
+          <h2>9. مكتبة المصادر والمراجع الكاملة (YouTube Only)</h2>
+          <span id="sourcesCountBadge" class="sec-pill es">213 مصدراً موثقاً</span>
+        </div>
+        <div class="sources-controls">
+          <input type="search" id="sourceSearchInput" placeholder="ابحث داخل روابط المصادر برقم المصدر أو كود الفيديو (مثل LaU87u0jEhk أو JaviAles27)...">
+          <select id="sourceTypeFilter" class="filter-select">
+            <option value="all">جميع أنواع المصادر (213)</option>
+            <option value="video">▶ فيديوهات YouTube</option>
+            <option value="podcast">🎙️ بودكاستات</option>
+            <option value="shorts">⚡ YouTube Shorts</option>
+            <option value="channel">📺 قنوات وقوائم</option>
+            <option value="transcript">📝 تفريغات وملخصات نصية</option>
+          </select>
+        </div>
+        <div id="sourcesList" class="sources-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AI Explainer Slide-Over Drawer -->
+  <aside id="aiDrawer" class="ai-drawer" aria-label="الشارح الذكي">
+    <div class="ai-drawer-head">
+      <h3>✨ الشارح الذكي لمصطلحات وتقنيات التقرير</h3>
+      <button id="closeAiBtn" class="ai-close-btn" aria-label="إغلاق">✕</button>
+    </div>
+
+    <details class="ai-settings">
+      <summary>⚙️ إعدادات الذكاء الاصطناعي (يعمل فوراً بدون API — أو اربط Gemini API اختيارياً)</summary>
+      <div class="ai-key-row">
+        <input type="password" id="geminiApiKey" placeholder="الصق Gemini API Key هنا (اختياري)...">
+        <button type="button" id="saveApiKeyBtn">حفظ</button>
+      </div>
+      <div id="apiKeyStatus" style="margin-top:6px;color:#94a3b8;">ℹ️ يعمل حالياً بالمحرك الذكي المدمج بدون إنترنت (40+ مفهوماً + بحث سياقي داخل التقرير).</div>
+    </details>
+
+    <div class="ai-chips">
+      <button class="ai-chip" data-q="ما هو التفعيل العصبي Activation؟">التفعيل العصبي Activation</button>
+      <button class="ai-chip" data-q="اشرح قاعدة 70%–85% بدون فشل عضلي">قاعدة 70%–85%</button>
+      <button class="ai-chip" data-q="شرح هرم G.O.D SET التنازلي لدى خافي أليس">هرم G.O.D SET</button>
+      <button class="ai-chip" data-q="ما قاعدة ناثان في Straddle Planche؟">قاعدة Straddle</button>
+      <button class="ai-chip" data-q="ما هو أسلوب Grease The Groove GTG؟">أسلوب GTG</button>
+      <button class="ai-chip" data-q="ما الفرق بين المدرسة الفرنسية والإسبانية؟">فرنسا × إسبانيا</button>
+    </div>
+
+    <div id="aiMessages" class="ai-messages">
+      <div class="ai-msg bot">
+        أهلاً بك! 👋 أنا مساعدك الذكي داخل التقرير.<br>
+        اكتب أي مصطلح أو فكرة غير مفهومة (مثل <code>Autoregulation</code> أو <code>Pelican</code> أو <code>TUT</code> أو <code>Polarized</code>)، أو <strong>ظلّل أي جملة داخل التقرير</strong> واضغط زر الشرح الفوري!
+      </div>
+    </div>
+
+    <form id="aiForm" class="ai-form">
+      <input type="text" id="aiInput" placeholder="اكتب أي مصطلح أو سؤال حول التقرير...">
+      <button type="submit">اشرح</button>
+    </form>
+  </aside>
+
+  <!-- Floating Tooltip for Selected Text -->
+  <button id="selectionExplainBtn">✨ اشرح النص المحدد</button>
+
+  <!-- Back to top -->
+  <button id="backToTopBtn" title="العودة للأعلى">↑</button>
+
+  <!-- Scripts (works both offline via file:// and on GitHub Pages!) -->
+  <script src="js/reportData.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/aiExplainer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
